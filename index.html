@@ -64,9 +64,10 @@ button{font-family:inherit}
 </div>
 <div class="disp" style="font-weight: 800; font-size: 22px; letter-spacing: 0.02em">NFC BOOST</div>
 </div>
-<a href="#offres" style="display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 8px 0 20px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.07); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Panier <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 8px; box-sizing: border-box; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-size: 14px">{{cartCount}}</span></a>
+<a href="#choisir" onClick="{{ goOffers }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 8px 0 20px; box-sizing: border-box; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.07); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px">Panier <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 8px; box-sizing: border-box; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-size: 14px">{{cartCount}}</span></a>
 </div>
 
+<sc-if value="{{viewHome}}" hint-placeholder-val="{{ true }}">
 <div style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
@@ -76,7 +77,7 @@ button{font-family:inherit}
 <h1 class="disp" style="margin: 0; font-weight: 800; font-size: clamp(46px, 7vw, 86px); line-height: 0.98; letter-spacing: -0.03em">Un geste.<br><span class="grad">Un avis Google.</span></h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #B4C1E6; max-width: 520px">La carte qui envoie vos clients droit sur la page d'avis de votre établissement. Vous la collez, ils approchent leur téléphone, c'est fait.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
-<a href="#offres" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; box-sizing: border-box; border-radius: 999px; background: linear-gradient(135deg, #4D7DFF, {{accent}}); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 18px; box-shadow: 0 14px 34px rgba(36, 87, 255, 0.5)">Commander ma carte, 40 €</a>
+<a href="#choisir" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; box-sizing: border-box; border-radius: 999px; background: linear-gradient(135deg, #4D7DFF, {{accent}}); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 18px; box-shadow: 0 14px 34px rgba(36, 87, 255, 0.5)">Commander la carte NFC, 40 €</a>
 <a href="#fonctionnement" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 12px; color: #FFFFFF; font-weight: 600; font-size: 17px; text-decoration: underline; text-underline-offset: 5px">Voir comment ça marche</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -282,11 +283,11 @@ button{font-family:inherit}
 <p style="margin: 0; font-size: 19px; color: #B4C1E6">{{offerLine}}</p>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 32px">
+<div id="choisir" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 32px; scroll-margin-top: 24px">
 
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 
-<div class="stage" style="position: relative; height: 340px; border-radius: 28px; overflow: hidden; background: radial-gradient(500px 300px at 55% 60%, rgba(47, 98, 255, 0.45), rgba(47, 98, 255, 0)), #0B1640; border: 1px solid rgba(255, 255, 255, 0.14)">
+<div class="stage" style="position: relative; height: 300px; border-radius: 28px; overflow: hidden; background: radial-gradient(500px 300px at 55% 60%, rgba(47, 98, 255, 0.45), rgba(47, 98, 255, 0)), #0B1640; border: 1px solid rgba(255, 255, 255, 0.14)">
 <div class="keep3d" style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: scale(1.3) rotateX(12deg) rotateY(-24deg)">
 <sc-for list="{{pile}}" as="c" hint-placeholder-count="3">
 <div style="position: absolute; left: -75px; top: -74px; width: 150px; height: 148px; border-radius: 13px; overflow: hidden; background: #FBFBFD; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.5) inset; transform: {{c.tf}}">
@@ -320,12 +321,13 @@ button{font-family:inherit}
 </button>
 </sc-for>
 </div>
+
 </div>
 
 <div style="flex: 1 1 360px; min-width: 0; box-sizing: border-box; padding: 32px; border-radius: 28px; background: #FFFFFF; color: #0E1A33; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45)">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1F4FD6">Votre panier</div>
-<div class="disp" style="font-weight: 800; font-size: 26px; line-height: 1.2">Carte NFC BOOST</div>
+<div class="disp" style="font-weight: 800; font-size: 26px; line-height: 1.2">Carte NFC Avis Google</div>
 <div style="color: #44506A; font-size: 15px">40 € l'unité, valable à vie</div>
 </div>
 
@@ -341,7 +343,7 @@ button{font-family:inherit}
 <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #D3DCEC; font-variant-numeric: tabular-nums">
 <div style="display: flex; justify-content: space-between; gap: 16px"><span style="color: #44506A">Sous-total</span><span style="font-weight: 600">{{subtotal}}</span></div>
 <div style="display: flex; justify-content: space-between; gap: 16px"><span style="color: #44506A">{{discountLabel}}</span><span style="font-weight: 600">{{discountText}}</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px"><span style="color: #44506A">Livraison</span><span style="font-weight: 600">{{shipText}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px"><span style="color: #44506A">{{shipLabel}}</span><span style="font-weight: 600">{{shipText}}</span></div>
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 2px; padding-top: 18px; border-top: 2px solid #0E1A33">
@@ -354,16 +356,19 @@ button{font-family:inherit}
 
 <div style="padding: 12px 14px; border-radius: 12px; background: #EAF0FF; font-size: 15px; font-weight: 600; color: #1A3FB0">{{hint}}</div>
 
-<button type="button" style="min-height: 56px; padding: 0 24px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #4D7DFF, #1F4FD6); color: #FFFFFF; font-size: 17px; font-weight: 600; cursor: pointer; box-shadow: 0 12px 26px rgba(36, 87, 255, 0.4)">{{ctaLabel}}</button>
-<div style="font-size: 13px; color: #44506A; text-align: center">[LIEN DE PAIEMENT À CONNECTER]</div>
+<button type="button" onClick="{{ goCheckout }}" style="min-height: 56px; padding: 0 24px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #4D7DFF, #1F4FD6); color: #FFFFFF; font-size: 17px; font-weight: 600; cursor: pointer; box-shadow: 0 12px 26px rgba(36, 87, 255, 0.4)">{{ctaLabel}}</button>
+<div style="font-size: 13px; color: #44506A; text-align: center">Pas de paiement en ligne : vous payez à la remise.</div>
+
+<div style="font-size: 14px; color: #44506A; text-align: center">Une question ? Appelez ou écrivez au <strong style="color: #0E1A33; white-space: nowrap">06 34 43 27 20</strong></div>
 </div>
 
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 15px; font-weight: 500; color: #DCE6FF">
-<span>Paiement unique, sans abonnement</span>
+<span>Paiement à la remise, sans abonnement</span>
 <span>Carte valable à vie</span>
 <span>Se colle au comptoir, à la caisse ou en vitrine</span>
+<span>Remise en main propre à Marseille</span>
 </div>
 </div>
 
@@ -395,13 +400,106 @@ button{font-family:inherit}
 <span class="star fl3" style="position: absolute; right: 18%; bottom: 16%; width: 20px; height: 20px"></span>
 <h2 class="disp" style="margin: 0; max-width: 760px; font-weight: 800; font-size: clamp(34px, 5vw, 60px); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance">Prêt à récolter plus d'avis ?</h2>
 <p style="margin: 0; max-width: 520px; font-size: 19px; color: #DCE6FF">Une carte à 40 €, valable à vie. Livraison gratuite dès trois cartes.</p>
-<a href="#offres" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 36px; box-sizing: border-box; border-radius: 999px; background: #FFFFFF; color: #0F2A7A; text-decoration: none; font-weight: 700; font-size: 18px">Commander ma carte</a>
+<a href="#choisir" style="display: inline-flex; align-items: center; min-height: 58px; padding: 0 36px; box-sizing: border-box; border-radius: 999px; background: #FFFFFF; color: #0F2A7A; text-decoration: none; font-weight: 700; font-size: 18px">Commander la carte NFC</a>
 </div>
 </div>
 
+</sc-if>
+
+<sc-if value="{{viewCheckout}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 1100px; margin: 0 auto; padding: 16px 24px 100px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<button type="button" onClick="{{ goHome }}" style="align-self: flex-start; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #DCE6FF; font-size: 16px; font-weight: 600; cursor: pointer">← Retour au site</button>
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 700px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F2B93B">Étape 1 sur 2 · Votre commande</div>
+<h1 class="disp" style="margin: 0; font-weight: 800; font-size: clamp(36px, 6vw, 60px); line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance">Où doit-on vous livrer ?</h1>
+<p style="margin: 0; font-size: 18px; color: #B4C1E6">Remplissez ces informations. Je vous envoie ensuite un message pour fixer ensemble le rendez-vous et l’heure.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px">
+
+<form onSubmit="{{ submitOrder }}" style="flex: 2 1 460px; min-width: 0; box-sizing: border-box; padding: 32px; border-radius: 28px; background: #FFFFFF; color: #0E1A33; display: flex; flex-direction: column; gap: 18px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600">Prénom *<input id="f-prenom" name="prenom" type="text" required autocomplete="given-name" style="min-height: 48px; width: 100%; box-sizing: border-box; padding: 0 14px; border: 2px solid #C3CEE2; border-radius: 12px; background: #FFFFFF; color: #0E1A33; font-family: Inter, system-ui, sans-serif; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600">Nom *<input id="f-nom" name="nom" type="text" required autocomplete="family-name" style="min-height: 48px; width: 100%; box-sizing: border-box; padding: 0 14px; border: 2px solid #C3CEE2; border-radius: 12px; background: #FFFFFF; color: #0E1A33; font-family: Inter, system-ui, sans-serif; font-size: 16px"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600">Numéro de téléphone *<input id="f-tel" name="telephone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="06 00 00 00 00" style="min-height: 48px; width: 100%; box-sizing: border-box; padding: 0 14px; border: 2px solid #C3CEE2; border-radius: 12px; background: #FFFFFF; color: #0E1A33; font-family: Inter, system-ui, sans-serif; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600">Où voulez-vous être livré ? *<textarea id="f-lieu" name="lieu" required rows="3" placeholder="Adresse ou lieu de rendez-vous à Marseille" style="min-height: 48px; width: 100%; box-sizing: border-box; padding: 0 14px; border: 2px solid #C3CEE2; border-radius: 12px; background: #FFFFFF; color: #0E1A33; font-family: Inter, system-ui, sans-serif; font-size: 16px; padding: 12px 14px; resize: vertical"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; font-weight: 600">Un message ou une demande spéciale ?<textarea id="f-note" name="message" rows="3" placeholder="Une précision, un code d'entrée, une question…" style="min-height: 48px; width: 100%; box-sizing: border-box; padding: 0 14px; border: 2px solid #C3CEE2; border-radius: 12px; background: #FFFFFF; color: #0E1A33; font-family: Inter, system-ui, sans-serif; font-size: 16px; padding: 12px 14px; resize: vertical"></textarea></label>
+<sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 10px 14px; border-radius: 12px; background: #FDECEA; color: #8A1C12; font-size: 14px; font-weight: 600">{{formError}}</div>
+</sc-if>
+<button type="submit" style="display: flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 999px; background: linear-gradient(135deg, #4D7DFF, #1F4FD6); color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 12px 26px rgba(36, 87, 255, 0.4)">{{sendLabel}}</button>
+<div style="font-size: 13px; color: #44506A; text-align: center">Les champs avec * sont obligatoires. Vous payez à la remise de la carte.</div>
+</form>
+
+<div style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; padding: 28px; border-radius: 24px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.16); display: flex; flex-direction: column; gap: 16px; font-variant-numeric: tabular-nums">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F2B93B">Récapitulatif</div>
+<div class="disp" style="font-weight: 800; font-size: 26px; line-height: 1.15">{{qtyLabel}}</div>
+<div style="display: flex; flex-direction: column; gap: 8px; color: #B4C1E6">
+<div style="display: flex; justify-content: space-between; gap: 16px"><span>Sous-total</span><span style="color: #FFFFFF; font-weight: 600">{{subtotal}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px"><span>{{discountLabel}}</span><span style="color: #FFFFFF; font-weight: 600">{{discountText}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px"><span>Livraison</span><span style="color: #FFFFFF; font-weight: 600">{{shipText}}</span></div>
+</div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.2)">
+<span style="font-weight: 600; font-size: 18px">Total</span>
+<span class="disp" style="font-weight: 800; font-size: 38px; line-height: 1.1">{{total}}</span>
+</div>
+<div style="font-size: 14px; color: #B4C1E6">{{totalNote}}</div>
+</div>
+
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{viewDone}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 900px; margin: 0 auto; padding: 24px 24px 100px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F2B93B">Étape 2 sur 2 · Commande enregistrée</div>
+<h1 class="disp" style="margin: 0; font-weight: 800; font-size: clamp(38px, 6.5vw, 68px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance">Merci {{who}} !</h1>
+<p style="margin: 0; max-width: 640px; font-size: 20px; line-height: 1.5; color: #B4C1E6">{{doneIntro}}</p>
+</div>
+
+<sc-if value="{{showSms}}" hint-placeholder-val="{{ false }}">
+<div style="box-sizing: border-box; padding: 24px; border-radius: 22px; background: #F2B93B; color: #1A1400; display: flex; flex-direction: column; gap: 14px">
+<div class="disp" style="font-weight: 800; font-size: 24px; line-height: 1.15">Dernière étape : fixer votre rendez-vous et l'heure</div>
+<div style="font-size: 16px">Appuyez sur le bouton ci-dessous pour confirmer votre commande par message. Votre application Messages s'ouvre avec votre commande déjà rédigée : il ne reste qu'à l'envoyer. Nous fixerons ensuite ensemble le rendez-vous et l'heure.</div>
+<a href="{{smsHref}}" style="display: flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 999px; background: linear-gradient(135deg, #4D7DFF, #1F4FD6); color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 12px 26px rgba(36, 87, 255, 0.4); background: #0E1A33; box-shadow: none">Confirmer ma commande par message</a>
+</div>
+</sc-if>
+
+<div style="box-sizing: border-box; padding: 32px; border-radius: 28px; background: #FFFFFF; color: #0E1A33; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45)">
+<div style="flex: none; width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(145deg, #5B87FF, #1B3FB0); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 14px 28px rgba(36, 87, 255, 0.4)">
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="8"/><path d="M8 42c1-9 7-14 16-14s15 5 16 14"/></svg>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #1F4FD6">Voici la personne qui va vous livrer</div>
+<div class="disp" style="font-weight: 800; font-size: 30px; line-height: 1.1">Votre livreur NFC BOOST</div>
+<div class="disp" style="font-weight: 800; font-size: 34px; line-height: 1.1; color: #1F4FD6; white-space: nowrap">06 34 43 27 20</div>
+<div style="font-size: 15px; color: #44506A">Pour une question, une demande spécifique ou pour fixer le rendez-vous et l'heure, écrivez-moi ou appelez-moi.</div>
+</div>
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="tel:+33634432720" style="display: flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 999px; background: linear-gradient(135deg, #4D7DFF, #1F4FD6); color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 12px 26px rgba(36, 87, 255, 0.4); flex: 1 1 200px">Appeler</a>
+<a href="{{contactSms}}" style="display: flex; align-items: center; justify-content: center; text-align: center; min-height: 56px; padding: 0 24px; box-sizing: border-box; border: 0; border-radius: 999px; background: linear-gradient(135deg, #4D7DFF, #1F4FD6); color: #FFFFFF; font-family: Inter, system-ui, sans-serif; font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 12px 26px rgba(36, 87, 255, 0.4); flex: 1 1 200px; background: #FFFFFF; color: #0E1A33; border: 2px solid #0E1A33; box-shadow: none">Envoyer un message</a>
+</div>
+</div>
+
+<div style="box-sizing: border-box; padding: 28px; border-radius: 24px; background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.16); display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F2B93B">Votre commande</div>
+<div class="disp" style="font-weight: 700; font-size: 24px; line-height: 1.2">{{orderLine}}</div>
+<div style="color: #B4C1E6">Livraison : <span style="color: #FFFFFF; font-weight: 600">{{orderLieu}}</span></div>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}">
+<div style="color: #B4C1E6">Votre message : <span style="color: #FFFFFF; font-weight: 600">{{orderNote}}</span></div>
+</sc-if>
+<div style="color: #B4C1E6">Paiement à la remise de la carte.</div>
+</div>
+
+<button type="button" onClick="{{ newOrder }}" style="align-self: flex-start; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #DCE6FF; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: underline">Retour au site</button>
+</div>
+</sc-if>
+
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; font-size: 14px; color: #8FA0CC">
 <span class="disp" style="font-weight: 800; font-size: 17px; color: #FFFFFF">NFC BOOST</span>
-<span>[EMAIL DE CONTACT] · [MENTIONS LÉGALES]</span>
+<span>Contact : <strong style="color: #FFFFFF; white-space: nowrap">06 34 43 27 20</strong> · [MENTIONS LÉGALES À COMPLÉTER]</span>
 </div>
 
 </div>
@@ -417,16 +515,25 @@ class Component extends DCLogic {
 renderVals() {
 const UNIT = 40;
 const FREE_SHIP = 3;
+const SHIP_FEE = 5;
+const ACCESS_KEY = '';
+const PHONE_E164 = '+33634432720';
+const PHONE_DISPLAY = '06 34 43 27 20';
+const st = this.state || {};
 const pct = Number(this.props.discountPct ?? 10);
 const from = Number(this.props.discountFrom ?? 5);
-const qty = this.state && this.state.qty ? this.state.qty : 3;
-const open = this.state && typeof this.state.faq === 'number' ? this.state.faq : 0;
+const qty = st.qty ? st.qty : 3;
+const open = typeof st.faq === 'number' ? st.faq : 0;
+const view = st.view || 'home';
+const order = st.order || {};
 const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',')) + ' €';
 const plural = (n) => n + ' carte' + (n > 1 ? 's' : '');
+const toTop = () => { setTimeout(() => { try { window.scrollTo(0, 0); } catch (e) {} }, 0); };
 const calc = (q) => {
 const sub = q * UNIT;
 const disc = q >= from ? Math.round(sub * pct) / 100 : 0;
-return { sub, disc, total: sub - disc, free: q >= FREE_SHIP };
+const ship = q >= FREE_SHIP ? 0 : SHIP_FEE;
+return { sub, disc, ship, total: sub - disc + ship, free: ship === 0 };
 };
 const c = calc(qty);
 let hint = '';
@@ -438,9 +545,9 @@ const t = calc(q);
 const on = q === qty;
 return {
 label: plural(q),
-price: fmt(t.total),
+price: fmt(t.sub - t.disc),
 note: t.disc > 0 ? 'au lieu de ' + fmt(t.sub) : fmt(UNIT) + ' la carte',
-ship: t.free ? 'Livraison gratuite' : 'Frais de livraison en sus',
+ship: t.free ? 'Livraison gratuite' : '+ ' + fmt(SHIP_FEE) + ' de livraison',
 hasTag: t.disc > 0,
 tag: '−' + pct + ' %',
 selected: on,
@@ -463,8 +570,10 @@ const answers = [
 ['Y a-t-il un abonnement ?', 'Non. Vous payez la carte une seule fois, elle est à vous à vie.'],
 ['Faut-il installer une application ?', 'Non. Le téléphone du client lit la carte directement, il suffit de l’approcher.'],
 ['Comment la fixer ?', 'Le dos de la carte est adhésif. Il suffit de la coller sur une surface propre et plane.'],
+['Combien coûte la livraison ?', 'La livraison coûte ' + fmt(SHIP_FEE) + ', et elle est gratuite dès ' + FREE_SHIP + ' cartes.'],
 ['Y a-t-il une réduction si j’en commande plusieurs ?', 'Oui. La livraison est gratuite dès 3 cartes, et ' + pct + ' % de réduction s’applique dès ' + from + ' cartes.'],
-['Quel est le délai de livraison ?', '[DÉLAI DE LIVRAISON À PRÉCISER]']
+['Comment je reçois ma carte ?', 'Vous remplissez votre commande et vous indiquez où vous voulez être livré. Je vous envoie ensuite un message de confirmation pour fixer l’heure qui vous arrange.'],
+['Comment je paie ?', 'À la remise de la carte. Il n’y a pas de paiement en ligne.']
 ];
 const faq = answers.map((a, i) => ({
 q: a[0],
@@ -474,11 +583,70 @@ sign: i === open ? '−' : '+',
 iconBg: i === open ? '#2F62FF' : 'rgba(255,255,255,0.12)',
 pick: () => this.setState({ faq: i === open ? -1 : i })
 }));
+const readField = (id) => {
+const el = document.getElementById(id);
+return el ? String(el.value).trim() : '';
+};
+const submitOrder = (e) => {
+if (e && e.preventDefault) e.preventDefault();
+if (st.sending) return;
+const o = {
+prenom: readField('f-prenom'),
+nom: readField('f-nom'),
+tel: readField('f-tel'),
+lieu: readField('f-lieu'),
+note: readField('f-note')
+};
+if (!o.prenom || !o.nom || !o.tel || !o.lieu) {
+this.setState({ formError: 'Merci de remplir les champs obligatoires.' });
+return;
+}
+const line = plural(qty) + ' · ' + fmt(c.total) + (c.free ? ' (livraison offerte)' : ' (dont ' + fmt(SHIP_FEE) + ' de livraison)');
+const snap = {
+who: o.prenom,
+line: line,
+lieu: o.lieu,
+note: o.note
+};
+if (ACCESS_KEY) {
+this.setState({ sending: true, formError: '' });
+fetch('https://api.web3forms.com/submit', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify({
+access_key: ACCESS_KEY,
+subject: 'Nouvelle commande NFC BOOST',
+from_name: 'NFC BOOST',
+prenom: o.prenom,
+nom: o.nom,
+telephone: o.tel,
+lieu_de_livraison: o.lieu,
+message: o.note,
+quantite: plural(qty),
+livraison: c.free ? 'Offerte' : fmt(SHIP_FEE),
+total: fmt(c.total)
+})
+}).then((r) => r.json()).then((j) => {
+if (j && j.success) { this.setState({ view: 'done', order: snap, smsHref: '', sending: false, formError: '' }); toTop(); }
+else this.setState({ sending: false, formError: 'L’envoi a échoué. Appelez-moi au ' + PHONE_DISPLAY + '.' });
+}).catch(() => {
+this.setState({ sending: false, formError: 'L’envoi a échoué. Appelez-moi au ' + PHONE_DISPLAY + '.' });
+});
+} else {
+const msg = 'Nouvelle commande NFC BOOST\n' + line + '\nPrénom : ' + o.prenom + '\nNom : ' + o.nom + '\nTéléphone : ' + o.tel + '\nLivraison : ' + o.lieu + (o.note ? '\nMessage : ' + o.note : '');
+const href = 'sms:' + PHONE_E164 + '?&body=' + encodeURIComponent(msg);
+this.setState({ view: 'done', order: snap, smsHref: href, formError: '' });
+toTop();
+try { if (window.top === window) window.location.href = href; } catch (err) {}
+}
+};
+const genericSms = 'sms:' + PHONE_E164 + '?&body=' + encodeURIComponent('Bonjour, c’est ' + (order.who || '') + ', j’ai passé une commande NFC BOOST.');
 return {
 accent: this.props.accent ?? '#2F62FF',
 stars: [1, 2, 3, 4, 5].map((n) => ({ n })),
 qty: qty,
 qtyWord: qty > 1 ? 'cartes' : 'carte',
+qtyLabel: plural(qty),
 cartCount: qty,
 tiles: tiles,
 pile: pile,
@@ -486,12 +654,38 @@ faq: faq,
 subtotal: fmt(c.sub),
 discountLabel: 'Réduction dès ' + from + ' cartes',
 discountText: c.disc > 0 ? '−' + fmt(c.disc) : 'Aucune',
-shipText: c.free ? 'Offerte' : 'En sus',
+shipLabel: 'Livraison',
+shipText: c.free ? 'Offerte' : fmt(SHIP_FEE),
 total: fmt(c.total),
-totalNote: c.free ? 'Livraison incluse' : 'Hors frais de livraison',
+totalNote: c.free ? 'Livraison offerte, paiement à la remise' : 'Dont ' + fmt(SHIP_FEE) + ' de livraison, paiement à la remise',
 hint: hint,
-ctaLabel: 'Valider ma commande · ' + fmt(c.total),
-offerLine: '40 € la carte. Livraison gratuite dès 3 cartes, ' + pct + ' % de réduction dès ' + from + ' cartes.',
+ctaLabel: 'Commander · ' + fmt(c.total),
+offerLine: '40 € la carte. Livraison ' + fmt(SHIP_FEE) + ', gratuite dès 3 cartes. ' + pct + ' % de réduction dès ' + from + ' cartes.',
+viewHome: view === 'home',
+viewCheckout: view === 'checkout',
+viewDone: view === 'done',
+showSms: view === 'done' && !ACCESS_KEY && !!st.smsHref,
+smsHref: st.smsHref || '#',
+contactSms: ACCESS_KEY || !st.smsHref ? genericSms : st.smsHref,
+who: order.who || '',
+orderLine: order.line || '',
+orderLieu: order.lieu || '',
+orderNote: order.note || '',
+hasNote: !!order.note,
+formError: st.formError || '',
+hasError: !!st.formError,
+sendLabel: st.sending ? 'Envoi en cours…' : 'Confirmer ma commande',
+doneIntro: 'Votre commande est bien enregistrée. Vous recevrez un message de confirmation de ma part pour fixer ensemble le rendez-vous et l’heure. Vous pouvez aussi m’écrire si vous avez une question ou pour proposer une heure.',
+goCheckout: () => { this.setState({ view: 'checkout', formError: '' }); toTop(); },
+goHome: () => { this.setState({ view: 'home', formError: '' }); toTop(); },
+goOffers: () => {
+if (view !== 'home') {
+this.setState({ view: 'home', formError: '' });
+setTimeout(() => { try { const el = document.getElementById('choisir'); if (el) el.scrollIntoView(); } catch (e) {} }, 60);
+}
+},
+newOrder: () => { this.setState({ view: 'home', smsHref: '', order: {}, formError: '' }); toTop(); },
+submitOrder: submitOrder,
 dec: () => this.setState({ qty: Math.max(1, qty - 1) }),
 inc: () => this.setState({ qty: Math.min(99, qty + 1) })
 };
@@ -526,10 +720,10 @@ function walk(node, scope) {
     } else {
       for (const a of [...child.attributes]) {
         if (a.value.indexOf('{{') === -1) continue;
-        if (/^onclick$/i.test(a.name)) {
+        if (/^on[a-z]+$/i.test(a.name)) {
           const fn = get(scope, a.value.replace(/[{}]/g, ''));
           child.removeAttribute(a.name);
-          if (typeof fn === 'function') child.__click = fn;
+          if (typeof fn === 'function') { child.__ev = child.__ev || {}; child.__ev[a.name.toLowerCase()] = fn; }
         } else child.setAttribute(a.name, interp(a.value, scope));
       }
       walk(child, scope);
@@ -542,19 +736,20 @@ function build() {
   walk(holder, logic.renderVals());
   return holder;
 }
-function bind(el) { if (el.nodeType === 1) el.onclick = el.__click || null; }
+function applyEv(x) { x.onclick = (x.__ev && x.__ev.onclick) || null; x.onsubmit = (x.__ev && x.__ev.onsubmit) || null; }
+function bindAll(x) { if (x.nodeType === 1) { applyEv(x); x.childNodes.forEach(bindAll); } }
 function morph(a, b) {
   if (a.nodeType === 3) { if (a.textContent !== b.textContent) a.textContent = b.textContent; return; }
   if (a.nodeType !== 1) return;
   for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
   for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
-  a.__click = b.__click; bind(a);
+  a.__ev = b.__ev; applyEv(a);
   const oc = [...a.childNodes], nc = [...b.childNodes];
   nc.forEach((n, i) => {
     if (i < oc.length) {
       if (oc[i].nodeName === n.nodeName) morph(oc[i], n);
-      else { a.replaceChild(n, oc[i]); (function f(x){ bind(x); x.childNodes && x.childNodes.forEach(f); })(n); }
-    } else { a.appendChild(n); (function f(x){ bind(x); x.childNodes && x.childNodes.forEach(f); })(n); }
+      else { a.replaceChild(n, oc[i]); bindAll(n); }
+    } else { a.appendChild(n); bindAll(n); }
   });
   for (let i = oc.length - 1; i >= nc.length; i--) a.removeChild(oc[i]);
 }
@@ -562,7 +757,7 @@ function update() { morph(app, build()); }
 (function init() {
   const first = build();
   while (first.firstChild) app.appendChild(first.firstChild);
-  (function f(x){ bind(x); x.childNodes && x.childNodes.forEach(f); })(app);
+  bindAll(app);
 })();
 </script>
 </body>
