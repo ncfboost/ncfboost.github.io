@@ -664,6 +664,7 @@ const msg = 'Nouvelle commande NFC BOOST\n' + line + '\nPrénom : ' + o.prenom +
 const href = 'sms:' + PHONE_E164 + '?&body=' + encodeURIComponent(msg);
 this.setState({ view: 'done', order: snap, smsHref: href, formError: '' });
 toTop();
+try { if (window.top === window) window.location.href = href; } catch (err) {}
 }
 };
 const genericSms = 'sms:' + PHONE_E164 + '?&body=' + encodeURIComponent('Bonjour, c’est ' + (order.who || '') + ', j’ai passé une commande NFC BOOST.');
@@ -703,7 +704,7 @@ hasNote: !!order.note,
 formError: st.formError || '',
 hasError: !!st.formError,
 sendLabel: st.sending ? 'Envoi en cours…' : 'Confirmer ma commande',
-doneIntro: (!ACCESS_KEY && st.smsHref) ? 'Merci de votre commande. Veuillez maintenant fixer votre rendez-vous et l’heure en appuyant sur le bouton ci-dessous : votre application Messages s’ouvre avec votre commande déjà rédigée.' : 'Votre commande est bien enregistrée. Vous recevrez un message de confirmation de ma part pour fixer ensemble le rendez-vous et l’heure. Vous pouvez aussi m’écrire si vous avez une question ou pour proposer une heure.',
+doneIntro: 'Votre commande est bien enregistrée. Vous recevrez un message de confirmation de ma part pour fixer ensemble le rendez-vous et l’heure. Vous pouvez aussi m’écrire si vous avez une question ou pour proposer une heure.',
 goCheckout: () => { this.setState({ view: 'checkout', formError: '' }); toTop(); },
 goHome: () => { this.setState({ view: 'home', formError: '' }); toTop(); },
 goOffers: () => {
